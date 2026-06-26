@@ -16,7 +16,7 @@ public class extentreport {
     @BeforeTest
     public void configExtent() {
         // Using File.separator makes this code work flawlessly on BOTH Mac and Windows
-        String pathString = System.getProperty("user.dir") + "//reports//index.html";
+        String pathString = System.getProperty("user.dir") + java.io.File.separator + "reports" + java.io.File.separator + "index.html";
         
         ExtentSparkReporter reporter = new ExtentSparkReporter(pathString);
         reporter.config().setReportName("Web Automation Results");
