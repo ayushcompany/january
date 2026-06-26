@@ -2,6 +2,7 @@ package Practice_Selenium.Automation;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.testng.annotations.AfterTest; // Added for flush
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
@@ -16,7 +17,7 @@ public class extentreport {
     @BeforeTest
     public void configExtent() {
         // Using File.separator makes this code work flawlessly on BOTH Mac and Windows
-        String pathString = System.getProperty("user.dir") + "//reports//index.html";
+        String pathString = System.getProperty("user.dir") + java.io.File.separator + "reports" + java.io.File.separator + "index.html";
         
         ExtentSparkReporter reporter = new ExtentSparkReporter(pathString);
         reporter.config().setReportName("Web Automation Results");
@@ -25,6 +26,23 @@ public class extentreport {
         extent = new ExtentReports();
         extent.attachReporter(reporter);
         extent.setSystemInfo("Tester", "Rahul Shetty");
+    }
+    @Test
+    public void initialdemo1() {
+        ExtentTest test = extent.createTest("Initial Demo");
+        
+        // Add these two lines to run Chrome without a visible UI
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--headless=new"); 
+        
+        // Pass the options into your ChromeDriver
+        WebDriver driver = new ChromeDriver(options);
+        
+        driver.get("https://rahulshettyacademy.com/practice");
+        System.out.println(driver.getTitle());
+        
+        test.pass("Navigated to the practice page successfully.");
+        driver.quit();
     }
     
     @Test
